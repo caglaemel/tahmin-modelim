@@ -1,0 +1,30 @@
+Sıra,Task,Girdi,Olcekleyici,Temsil,TemsilParam,Model,ModelParam,Val_Macro_F1
+1,3class,ilmetyil,robust,LLE,"{""n_neighbors"": 30, ""n_components"": 10}",KNN,"{""n_neighbors"": 25, ""weights"": ""distance""}",0.7549818433684333
+2,3class,ilmetyil,minmax,LLE,"{""n_neighbors"": 30, ""n_components"": 10}",SVM,"{""C"": 100.0, ""gamma"": ""scale""}",0.753071563724849
+3,3class,ilmetyil,minmax,LLE,"{""n_neighbors"": 30, ""n_components"": 10}",KNN,"{""n_neighbors"": 25, ""weights"": ""distance""}",0.7529834821329539
+4,3class,ilmetyil,standard,LLE,"{""n_neighbors"": 30, ""n_components"": 10}",KNN,"{""n_neighbors"": 11, ""weights"": ""distance""}",0.7529747430535293
+5,3class,ilmetyil,minmax,Autoencoder,"{""n_components"": 16}",KNN,"{""n_neighbors"": 5, ""weights"": ""uniform""}",0.7456445451945785
+6,3class,ilmetyil,robust,LLE,"{""n_neighbors"": 30, ""n_components"": 5}",SVM,"{""C"": 1.0, ""gamma"": ""scale""}",0.7440660957282308
+7,3class,ilmetyil,minmax,PCA,"{""n_components"": 0.9}",KNN,"{""n_neighbors"": 3, ""weights"": ""distance""}",0.7423542516421774
+8,3class,ilmetyil,minmax,PCA,"{""n_components"": 0.99}",SVM,"{""C"": 1.0, ""gamma"": ""scale""}",0.7356686519825922
+9,3class,ilmetyil,minmax,Original,{},KNN,"{""n_neighbors"": 5, ""weights"": ""distance""}",0.7338580669793561
+10,3class,ilmetyil,standard,LLE,"{""n_neighbors"": 30, ""n_components"": 15}",SVM,"{""C"": 10.0, ""gamma"": ""scale""}",0.7304608657882943
+11,3class,ilmet,robust,Autoencoder,"{""n_components"": 8}",LogisticRegression,"{""C"": 1.0, ""class_weight"": null}",0.7210897250507164
+12,3class,ilmet,minmax,PCA,"{""n_components"": 0.95}",SVM,"{""C"": 100.0, ""gamma"": 0.01}",0.7206526137659567
+13,3class,ilmet,standard,Autoencoder,"{""n_components"": 8}",LogisticRegression,"{""C"": 1.0, ""class_weight"": ""balanced""}",0.7153540299881763
+14,3class,ilmet,minmax,Autoencoder,"{""n_components"": 8}",LogisticRegression,"{""C"": 10.0, ""class_weight"": null}",0.7151487068366809
+15,3class,ilmet,minmax,PCA,"{""n_components"": 0.95}",LogisticRegression,"{""C"": 3.0, ""class_weight"": null}",0.7113335184223684
+1,2class,ilmetyil,robust,LLE,"{""n_neighbors"": 10, ""n_components"": 5}",KNN,"{""n_neighbors"": 7, ""weights"": ""distance""}",0.8605715458416705
+2,2class,ilmetyil,minmax,LLE,"{""n_neighbors"": 10, ""n_components"": 5}",KNN,"{""n_neighbors"": 7, ""weights"": ""distance""}",0.8605715458416705
+3,2class,ilmetyil,minmax,Autoencoder,"{""n_components"": 8}",KNN,"{""n_neighbors"": 7, ""weights"": ""distance""}",0.8605715458416705
+4,2class,ilmet,standard,LLE,"{""n_neighbors"": 30, ""n_components"": 5}",LogisticRegression,"{""C"": 100.0, ""class_weight"": ""balanced""}",0.8540865014622133
+5,2class,ilmet,robust,LLE,"{""n_neighbors"": 15, ""n_components"": 5}",LogisticRegression,"{""C"": 1.0, ""class_weight"": ""balanced""}",0.8506923045318213
+6,2class,ilmet,minmax,LLE,"{""n_neighbors"": 10, ""n_components"": 5}",LogisticRegression,"{""C"": 1.0, ""class_weight"": ""balanced""}",0.8469607509763311
+7,2class,ilmetyil,minmax,LLE,"{""n_neighbors"": 10, ""n_components"": 15}",SVM,"{""C"": 1.0, ""gamma"": ""scale""}",0.84587245457871
+8,2class,ilmet,minmax,PCA,"{""n_components"": 0.95}",SVM,"{""C"": 1.0, ""gamma"": ""scale""}",0.8450980392156863
+9,2class,ilmet,robust,LLE,"{""n_neighbors"": 30, ""n_components"": 10}",SVM,"{""C"": 10.0, ""gamma"": ""scale""}",0.8448127685696747
+10,2class,ilmet,robust,Autoencoder,"{""n_components"": 16}",LogisticRegression,"{""C"": 10.0, ""class_weight"": ""balanced""}",0.8436196535878402
+11,2class,ilmet,minmax,Autoencoder,"{""n_components"": 16}",SVM,"{""C"": 100.0, ""gamma"": 0.01}",0.8417270599298791
+12,2class,ilmet,minmax,LLE,"{""n_neighbors"": 10, ""n_components"": 5}",SVM,"{""C"": 10.0, ""gamma"": ""scale""}",0.8417270599298791
+13,2class,ilmet,standard,LLE,"{""n_neighbors"": 30, ""n_components"": 10}",SVM,"{""C"": 100.0, ""gamma"": 0.01}",0.8417270599298791
+14,2class,ilmet,minmax,Autoencoder,"{""n_components"": 8}",LogisticRegression,"{""C"": 100.0, ""class_weight"": ""balanced""}",0.8417270599298791

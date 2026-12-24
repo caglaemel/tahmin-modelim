@@ -1,0 +1,13 @@
+Hedef,Olcekleyici,Girdi,Val_Macro_F1
+3class,minmax,ilmet,0.7091547144327245
+3class,minmax,ilmetyil,0.7458094065341924
+3class,robust,ilmet,0.7068509396095602
+3class,robust,ilmetyil,0.7483147065265608
+3class,standard,ilmet,0.7062302566661623
+3class,standard,ilmetyil,0.7349399239286182
+2class,minmax,ilmet,0.8450980392156863
+2class,minmax,ilmetyil,0.8571839434652204
+2class,robust,ilmet,0.8417270599298791
+2class,robust,ilmetyil,0.8605715458416705
+2class,standard,ilmet,0.8476014570827561
+2class,standard,ilmetyil,0.8308539110235822
