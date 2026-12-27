@@ -12,7 +12,7 @@ import common  # noqa: F401  (Autoencoder dönüştürücüsünün joblib ile y�
 warnings.filterwarnings("ignore")
 BASE = Path(__file__).resolve().parent
 TEST_START = 2022
-INFO = {'3class': {'f1': 0.5679012345679012, 'lo': 0.5079942098476314, 'hi': 0.6268770347259748, 'auc': 0.7588709411566711, 'rule': 0.5527273707239752, 'chance': 0.3160550393620005, 'met': 0.5011716678383346, 'yilsiz': 0.5524939057624799}, '2class': {'f1': 0.7710421446685183, 'lo': 0.7214165992613866, 'hi': 0.8148013313277305, 'auc': 0.8468132836598166, 'rule': 0.7297391985326698, 'chance': 0.4835435806222015, 'met': 0.6960929673412142, 'yilsiz': 0.7675323235682397}}
+INFO = {'3class': {'f1': 0.5679012345679012, 'lo': 0.5079942098476314, 'hi': 0.6268770347259748, 'auc': 0.7588709411566711, 'rule': 0.5527273707239752, 'chance': 0.320, 'met': 0.5011716678383346, 'yilsiz': 0.5524939057624799}, '2class': {'f1': 0.7710421446685183, 'lo': 0.7214165992613866, 'hi': 0.8148013313277305, 'auc': 0.8468132836598166, 'rule': 0.7297391985326698, 'chance': 0.4835435806222015, 'met': 0.6960929673412142, 'yilsiz': 0.7675323235682397}}
 SEL = {'3class': {'rep': 'LLE', 'model': 'KNN', 'scaler': 'robust'}, '2class': {'rep': 'LLE', 'model': 'KNN', 'scaler': 'robust'}}
 TR = {"3class": "Üç sınıflı (düşük / orta / yüksek)", "2class": "İki sınıflı (yüksek / diğer)"}
 FILES = {"3class": "3_sinifli", "2class": "2_sinifli"}
@@ -49,7 +49,9 @@ SCN = {"standard": "StandardScaler", "robust": "RobustScaler", "minmax": "MinMax
 st.sidebar.info(f"Seçilen model: {model['rep']} + {model['model']} ({SCN[s['scaler']]}; girdi: il + yıl + 108 meteorolojik özellik).\n\n"
                 f"Bağımsız test Macro-F1 = {i['f1']:.3f} (%95 GA {i['lo']:.2f}–{i['hi']:.2f}), AUC = {i['auc']:.2f}.\n\n"
                 f"Karşılaştırma: şans düzeyi {i['chance']:.2f}; yalnızca meteoroloji {i['met']:.2f}; yıl girdisiz en iyi model {i['yilsiz']:.2f}; il geçmişi kuralı {i['rule']:.2f}.")
-st.sidebar.caption("Performans tahmini her iki sürüm için de değerlendirme modelinin 2022–2025 test sonucudur.")
+st.sidebar.caption("Gösterilen başarı değerleri değerlendirme modelinin 2022–2025 testinden gelir. Nihai model tüm veriyle eğitildiği için ayrıca test edilemez; beklenen başarısının bu değerlere yakın olduğu varsayılır.")
+st.sidebar.caption("Macro-F1: her sınıf için F1 skorunun ortalaması (0–1, 1 en iyi); doğruluk oranı değildir.")
+st.sidebar.caption("Not: il geçmişi kuralı güçlü bir referanstır. Çıktılar nedensel etki veya resmî verim tahmini değildir.")
 
 th = model["thresholds"]
 def true_class(y):
@@ -148,10 +150,13 @@ with tab3:
     lab = bar.mark_text(align="left", dx=4).encode(text=alt.Text("Skor:Q", format=".2f"), color=alt.value("#1D2A22"))
     st.altair_chart((bar + lab).properties(height=280), width="stretch")
     st.caption("Sarı çubuk uygulamadaki seçilen model. İl geçmişi kuralı: ilin eğitim yıllarındaki en sık sınıfını tahmin eder, öğrenme içermez. "
-               "Model şansın belirgin üzerinde; ancak il geçmişi kuralından kesin biçimde ayrışmıyor.")
+               "Model şansın belirgin üzerinde; ancak il geçmişi kuralından kesin biçimde ayrışmıyor. "
+               "Temsil “Orijinal”: 108 hava özelliği sıkıştırılmadan olduğu gibi kullanılır. Temsil “Yok”: satırda hava özelliği yoktur (yalnızca il) ya da öğrenen bir model yoktur (şans, çoğunluk sınıfı, il geçmişi kuralı).")
     gg = g[["Grup", "Temsil", "Model", "Doğrulama_Macro_F1", "Test_Macro_F1"]].rename(
         columns={"Doğrulama_Macro_F1": "Doğrulama Macro-F1", "Test_Macro_F1": "Test Macro-F1"})
     gg["Temsil"] = gg["Temsil"].map(lambda v: REP.get(v, v) if isinstance(v, str) else "")
+    gg.loc[gg["Grup"] == "Yalnızca il", "Temsil"] = "Yok (yalnızca il girdisi)"
+    gg.loc[gg["Temsil"].isin(["", "-"]), "Temsil"] = "Yok (öğrenen model değil)"
     gg["Model"] = gg["Model"].map(lambda v: MOD.get(v, v))
     st.dataframe(gg.round(3), hide_index=True, width="stretch")
     st.markdown("##### Sınıf bazında başarı (test)")
@@ -189,8 +194,8 @@ with tab4:
     st.markdown("Veri: 79 il, 2004–2025, 1.738 il-yıl gözlemi. Girdiler AgERA5 aylık meteoroloji (9 değişken × 12 ay) ve il kimliği; hedef TÜİK buğday verimi.")
     b1, b2 = st.columns(2)
     b1.image(str(IMG / "verim_trend.png"), caption="Verimin yıllara göre değişimi", width="stretch")
-    b2.image(str(IMG / "tsne.png"), caption="t-SNE: sınıfa ve ile göre dağılım", width="stretch")
-    st.markdown("**SHAP:** Modelin kararında en büyük pay il kimliğinde (%69–75), sonra yılda (%16–21). Meteorolojik değişkenlerin toplam payı üç sınıflıda yaklaşık %15, iki sınıflıda yaklaşık %4. "
+    b2.image(str(IMG / "tsne.png"), caption="t-SNE: sınıfa ve ile göre dağılım (iller bölge ve iklim çeşitliliği için seçildi)", width="stretch")
+    st.markdown("**SHAP:** Modelin kararında en büyük pay il kimliğinde (%67–75), sonra yılda (%18–21; tüm sınıfların ortalaması). Meteorolojik değişkenlerin toplam payı üç sınıflıda yaklaşık %15, iki sınıflıda yaklaşık %4. "
                 "Yani sınıf büyük ölçüde ilin kalıcı verim düzeyiyle belirleniyor; hava durumu küçük bir ek bilgi sağlıyor.")
     st.image(str(IMG / "shap.png"), caption="SHAP: değişken gruplarının model çıktısına katkısı", width="stretch")
     st.image(str(IMG / "temsil_isi.png"), caption="Boyut indirgeme yöntemlerinin karşılaştırması", width="stretch")
@@ -268,6 +273,4 @@ with tab1:
                     st.dataframe(out[["İl"] + [c for c in ["Yıl"] if c in out.columns] + ["Tahmin_Sınıf"] + [f"Olasılık_{c}" for c in classes]], width="stretch")
                     st.download_button("Sonuçları CSV olarak indir", out.to_csv(index=False).encode("utf-8-sig"), "tahminler.csv", "text/csv")
                 st.caption("Sınıf eşikleri (2004–2017 eğitim yüzdelikleri): " + " ve ".join(f"{t:.1f} kg/da" for t in th) + ".")
-            st.divider()
-            st.markdown("**Yorum:** Verim sınıfı büyük ölçüde ilin kalıcı verim düzeyiyle belirlenir; il geçmişi kuralı bu nedenle güçlü bir referanstır. Model çıktıları nedensel etki veya resmî verim tahmini değildir.")
 
